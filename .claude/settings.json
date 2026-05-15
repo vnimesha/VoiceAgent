@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s \"https://huggingface.co/api/models?search=gemma-4-E4B&limit=20\")",
+      "Bash(curl -sL \"https://ollama.com/library/gemma4\")",
+      "Bash(curl -s http://localhost:11434/api/tags)",
+      "Bash(ollama pull *)",
+      "Bash(venv/bin/python -c \"import json; nb=json.load\\(open\\('QWEN3_TTS.ipynb'\\)\\); [print\\(c.get\\('id'\\), c['cell_type'], ''.join\\(c['source']\\)[:60].replace\\(chr\\(10\\),' '\\)\\) for c in nb['cells']]\")",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); [print\\(m['name'], m['size']/1e9, 'GB'\\) for m in d['models'] if 'gemma4' in m['name'].lower\\(\\)]\")",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); [print\\(m['name'], round\\(m['size']/1e9,2\\),'GB'\\) for m in d['models'] if 'gemma4' in m['name'].lower\\(\\) or 'gemma-4' in m['name'].lower\\(\\)]\")",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\([m['name'] for m in d['models'] if 'gemma4' in m['name']]\\)\")",
+      "Bash(ls -la /usr/share/ollama/.ollama/models/blobs/ 2>&1 | tail -10; echo ---; ls -la ~/.ollama/models/blobs/ 2>&1 | tail -10)",
+      "Read(//usr/share/ollama/.ollama/models/blobs/**)",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); [print\\(m['name'], round\\(m['size']/1e9,2\\),'GB'\\) for m in d['models'] if 'gemma' in m['name'].lower\\(\\)]\")"
+    ]
+  }
+}

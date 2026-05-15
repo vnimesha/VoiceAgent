@@ -14,8 +14,12 @@ env/
 # Jupyter
 .ipynb_checkpoints/
 
-# Generated audio
-samples/
+# Generated audio (keep the four demo wavs referenced in README)
+samples/*
+!samples/sample_en.wav
+!samples/sample_ja.wav
+!samples/out_en2ja.wav
+!samples/out_ja2en.wav
 
 # Model caches / weights (downloaded on first run)
 .cache/

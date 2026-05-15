@@ -18,6 +18,39 @@ audio ─► faster-whisper-small  ─► Ollama (gemma4:e4b / qwen3.6:27b / …
                                   numpy waveform chunks
 ```
 
+## Listen
+
+Four real WAVs the notebook renders end-to-end. The players below work in
+the GitHub README web view, in VS Code's markdown preview, and in JetBrains
+IDEs. If your renderer strips `<audio>` tags, click the filename to
+download.
+
+**Inputs** (synthesised by Qwen3-TTS so we have a known transcript for
+Whisper to recover):
+
+🎧 EN — [`samples/sample_en.wav`](samples/sample_en.wav)
+*"Hello, my name is Alex. I would like to book a table for two people at seven this evening."*
+<audio src="samples/sample_en.wav" controls preload="metadata"></audio>
+
+🎧 JA — [`samples/sample_ja.wav`](samples/sample_ja.wav)
+*「こんにちは、私の名前はゆきです。今日はとてもいい天気ですね。一緒に公園へ行きませんか。」*
+<audio src="samples/sample_ja.wav" controls preload="metadata"></audio>
+
+**Outputs** (`agent.process()` → faster-whisper → Ollama → streaming Qwen3-TTS):
+
+🔊 EN → JA — [`samples/out_en2ja.wav`](samples/out_en2ja.wav)
+*「こんにちは、アレックスと申します。今晩7時に2名でテーブルを予約したいのですが。」*
+<audio src="samples/out_en2ja.wav" controls preload="metadata"></audio>
+
+🔊 JA → EN — [`samples/out_ja2en.wav`](samples/out_ja2en.wav)
+*"Hello. My name is Yuki. The weather is really nice today, isn't it? Would you like to go to the park with me?"*
+<audio src="samples/out_ja2en.wav" controls preload="metadata"></audio>
+
+> Note: GitHub's README sanitiser will sometimes strip `<audio>` and only
+> keep the download link. The four files always remain playable locally
+> from `samples/` and inside [`QWEN3_TTS.ipynb`](QWEN3_TTS.ipynb) via
+> `IPython.display.Audio`.
+
 ## Why streamed per sentence
 
 Qwen3-TTS-CustomVoice has no chunk-level streaming generator in its
