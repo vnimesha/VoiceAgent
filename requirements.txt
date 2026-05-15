@@ -1,0 +1,20 @@
+# Install torch separately first, matching your CUDA build, e.g.:
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu124
+# Then: pip install -r requirements.txt
+#
+# transformers is pinned because qwen-tts==0.1.1 hard-requires 4.57.3 —
+# upgrading will break TTS model loading with a check_model_inputs error.
+
+transformers==4.57.3
+accelerate==1.12.0
+qwen-tts==0.1.1
+faster-whisper>=1.1.0
+soundfile>=0.12
+librosa>=0.10
+numpy>=1.26
+requests>=2.31
+
+# Notebook
+jupyter>=1.0
+ipykernel>=6.29
+ipywidgets>=8.1

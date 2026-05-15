@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual envs
+venv/
+.venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Generated audio
+samples/
+
+# Model caches / weights (downloaded on first run)
+.cache/
+hf_cache/
+*.bin
+*.safetensors
+*.gguf
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
